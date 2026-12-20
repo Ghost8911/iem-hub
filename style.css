@@ -25,3 +25,18 @@ body {
   color: var(--text);
   min-height: 100vh;
 }
+#dot-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.frame {
+  position: relative;
+  z-index: 1;
+  max-width: 1120px;
+  margin: 24px auto;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
