@@ -108,3 +108,12 @@ function drawDotBg() {
     }
   }
 }
+function calcPower(iem, targetSpl) {
+  let sensV = iem.sens;
+  if (iem.sensUnit === 'mW') {
+    sensV = iem.sens + 10 * Math.log10(1000 / iem.imp);
+  }
+  const vrms = Math.pow(10, (targetSpl - sensV) / 20);
+  const mw = (vrms * vrms * 1000) / iem.imp;
+  return { vrms, mw };
+}
