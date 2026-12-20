@@ -6,3 +6,10 @@
   --line: #d4d4cc;
   --accent: #ff4f00;
 }
+[data-theme="dark"] {
+  --bg: #0e0e0e;
+  --surface: #181818;
+  --text: #f0f0ec;
+  --muted: #888888;
+  --line: #2e2e2e;
+}
