@@ -186,3 +186,28 @@ function renderDacReadout() {
   badge.className = `status-badge ${needsAmp ? 'warn' : 'ok'}`;
   badge.textContent = needsAmp ? '[!] Needs >1Vrms (Desktop/Balanced)' : '[✓] Dongle OK';
 }
+let frChart = null;
+
+function renderChart() {
+  const canvas = $('fr-chart');
+  if (!canvas || typeof Chart === 'undefined') return;
+
+  const styles = getComputedStyle(document.body);
+  const inkMuted = styles.getPropertyValue('--ink-muted').trim();
+  const gridMinor = styles.getPropertyValue('--grid-minor').trim();
+  const gridMajor = styles.getPropertyValue('--grid-major').trim();
+
+  const datasets = state.selected.map((id, idx) => {
+    const iem = IEMS.find((x) => x.id === id);
+    if (!iem) return null;
+    const offset = state.norm1k ? iem.fr[6] : 0;
+    return {
+      label: iem.name,
+      data: iem.fr.map((db, i) => ({ x: FREQS[i], y: db - offset })),
+      borderColor: SLOT_COLORS[idx],
+      backgroundColor: SLOT_COLORS[idx],
+      borderWidth: 2,
+      pointRadius: 2.5,
+      pointHoverRadius: 5,
+      tension: 0.35
+    };
