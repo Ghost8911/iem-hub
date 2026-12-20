@@ -18,7 +18,7 @@ toggleBtn.addEventListener('click', () => {
   localStorage.setItem('iem-theme', next);
 });
 
-let active = [0];
+let active = JSON.parse(localStorage.getItem('iem-active')) || [0];
 const slotsEl = document.getElementById('iem-slots');
 const addBtn = document.getElementById('add-iem-btn');
 
@@ -70,6 +70,7 @@ function render() {
   addBtn.disabled = active.length >= 3;
   addBtn.style.opacity = active.length >= 3 ? '0.45' : '1';
   addBtn.style.cursor = active.length >= 3 ? 'not-allowed' : 'pointer';
+  localStorage.setItem('iem-active', JSON.stringify(active));
 }
 
 addBtn.addEventListener('click', () => {
