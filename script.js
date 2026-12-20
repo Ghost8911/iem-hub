@@ -41,3 +41,22 @@ let state = {
 };
 
 const $ = (id) => document.getElementById(id);
+function updateClock() {
+  const now = new Date();
+  const days = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+  const months = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+
+  const dateEl = $('tp7-oled-date');
+  const timeEl = $('tp7-oled-time');
+  const topDate = $('topbar-date');
+
+  if (dateEl) {
+    dateEl.textContent = `${days[now.getDay()]} ${String(now.getDate()).padStart(2, '0')} ${months[now.getMonth()]}`;
+  }
+  if (timeEl) {
+    timeEl.textContent = now.toTimeString().slice(0, 8);
+  }
+  if (topDate) {
+    topDate.textContent = `${months[now.getMonth()]} ${now.getDate()}, ${now.getFullYear()}`;
+  }
+}
