@@ -272,3 +272,28 @@ function renderLegend() {
     wrap.appendChild(chip);
   });
 }
+
+function updateAll() {
+  renderSlots();
+  renderDacReadout();
+  renderLegend();
+  renderChart();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  updateClock();
+  setInterval(updateClock, 1000);
+  drawDotBg();
+  updateAll();
+
+  $('tp7-play-key').addEventListener('click', enterApp);
+  $('play-arrow-btn').addEventListener('click', enterApp);
+  $('replay-intro-btn').addEventListener('click', replayIntro);
+  $('theme-toggle').addEventListener('click', toggleTheme);
+
+  $('add-iem-btn').addEventListener('click', () => {
+    if (state.selected.length >= 3) return;
+    const next = IEMS.find((x) => !state.selected.includes(x.id)) || IEMS[0];
+    state.selected.push(next.id);
+    updateAll();
+  });
