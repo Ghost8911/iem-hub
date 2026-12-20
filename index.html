@@ -14,6 +14,7 @@
 </head>
 <body data-theme="light">
   <canvas id="dot-bg" aria-hidden="true"></canvas>
+
   <div id="intro-overlay" class="intro-overlay" role="dialog" aria-label="Teenage Engineering TP-7 Intro">
     <div class="intro-caption">
       <span class="rec-dot" aria-hidden="true"></span>
@@ -94,6 +95,30 @@
           <rect x="284" y="426" width="46" height="10" fill="#8f9398" stroke="#6d7176" stroke-width="0.8" />
           <rect x="276" y="436" width="62" height="44" rx="4" fill="url(#knurl)" stroke="#686c70" stroke-width="1.2" />
           <rect x="288" y="437" width="12" height="42" fill="rgba(255,255,255,0.16)" />
+        </g>
+
+        <rect x="78" y="46" width="262" height="382" rx="18" fill="url(#chassisGrad)" stroke="#9fa3a8" stroke-width="1.4" />
+        <rect x="78" y="46" width="262" height="382" rx="18" fill="url(#brushed)" opacity="0.6" />
+        <rect x="80" y="48" width="258" height="378" rx="16.5" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="1" />
+
+        <text x="102" y="84" font-family="Inter, sans-serif" font-size="18" font-weight="400" letter-spacing="1.2" fill="#5e6268">TP-7</text>
+        <circle cx="176" cy="72" r="2.2" fill="#3a3d42" />
+        <circle cx="218" cy="72" r="2.2" fill="#8e9297" />
+
+        <rect x="315" y="132" width="13" height="13" rx="2" fill="#ff4f00" />
+        <text x="321.5" y="142" text-anchor="middle" font-family="Space Mono, monospace" font-size="8.5" font-weight="700" fill="#ffffff">M</text>
+
+        <text x="90" y="150" font-family="Space Mono, monospace" font-size="8" fill="#8a8e94">▲</text>
+        <text x="90" y="159" font-family="Space Mono, monospace" font-size="8" fill="#8a8e94">▲</text>
+        <text x="89" y="295" font-family="Space Mono, monospace" font-size="8" fill="#8a8e94">R▼</text>
+
+        <g id="tp7-oled-group">
+          <rect x="261" y="61" width="62" height="34" rx="4" fill="#090a0c" stroke="#2d3035" stroke-width="1.2" />
+          <text id="tp7-oled-date" x="266" y="75" font-family="DotGothic16, Space Mono, monospace" font-size="9.5" font-weight="700" letter-spacing="0.4" fill="#f5f5f2">SAT 19 DEC</text>
+          <text id="tp7-oled-time" x="266" y="88" font-family="Space Mono, monospace" font-size="8.5" fill="#d0d4da">21:36:00</text>
+          <rect x="308" y="80.5" width="11" height="8" rx="1.5" fill="none" stroke="#8592a2" stroke-width="0.8" />
+          <text x="313.5" y="87" text-anchor="middle" font-family="Space Mono, monospace" font-size="5.5" fill="#8592a2">04</text>
+          <rect x="261" y="61" width="62" height="34" rx="4" fill="url(#oledSheen)" />
         </g>
       </svg>
     </div>
