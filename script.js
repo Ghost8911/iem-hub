@@ -30,11 +30,19 @@ const chart = new Chart(document.getElementById('fr-chart'), {
   }
 });
 
+function removeIem(idx) {
+  active.splice(idx, 1);
+  render();
+}
+
 function render() {
-  slotsEl.innerHTML = active.map((i) => `
+  slotsEl.innerHTML = active.map((i, idx) => `
     <div style="border:1px solid var(--line);padding:10px;display:flex;justify-content:space-between;align-items:center;">
       <span style="font-size:.85rem;">${iemDb[i].name}</span>
-      <span style="width:10px;height:10px;border-radius:50%;background:${iemDb[i].color};"></span>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span style="width:10px;height:10px;border-radius:50%;background:${iemDb[i].color};"></span>
+        ${active.length > 1 ? `<button onclick="removeIem(${idx})" style="background:none;border:none;color:var(--muted);cursor:pointer;">×</button>` : ''}
+      </div>
     </div>
   `).join('');
 
@@ -50,11 +58,14 @@ function render() {
 }
 
 addBtn.addEventListener('click', () => {
-  if (active.length < 3) {
-    active.push(active.length);
+  const next = iemDb.findIndex((_, i) => !active.includes(i));
+  if (active.length < 3 && next !== -1) {
+    active.push(next);
     render();
   }
 });
+
+render();
 
 render();
 const bgCanvas = document.getElementById('dot-bg');
