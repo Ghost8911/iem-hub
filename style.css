@@ -59,3 +59,9 @@ body {
   border-radius: 50%;
   background: var(--accent);
 }
+
+.brand h1 {
+  font-family: 'DotGothic16', monospace;
+  font-size: 1.25rem;
+  letter-spacing: 0.08em;
+}
