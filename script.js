@@ -83,3 +83,28 @@ function toggleTheme() {
   drawDotBg();
   renderChart();
 }
+function drawDotBg() {
+  const canvas = $('dot-bg');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const dpr = window.devicePixelRatio || 1;
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+
+  canvas.width = w * dpr;
+  canvas.height = h * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+
+  const dotColor = getComputedStyle(document.body).getPropertyValue('--dot-color').trim();
+  ctx.fillStyle = dotColor;
+  const step = 22;
+
+  for (let y = step / 2; y < h; y += step) {
+    for (let x = step / 2; x < w; x += step) {
+      ctx.beginPath();
+      ctx.arc(x, y, 1.1, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+}
