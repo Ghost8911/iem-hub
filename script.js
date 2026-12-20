@@ -211,3 +211,25 @@ function renderChart() {
       pointHoverRadius: 5,
       tension: 0.35
     };
+    }).filter(Boolean);
+
+  if (frChart) frChart.destroy();
+
+  frChart = new Chart(canvas, {
+    type: 'line',
+    data: { datasets },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: { duration: 250 },
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          mode: 'nearest',
+          intersect: false,
+          callbacks: {
+            title: (items) => `${items[0].parsed.x} Hz`,
+            label: (item) => `${item.dataset.label}: ${item.parsed.y >= 0 ? '+' : ''}${item.parsed.y.toFixed(1)} dB`
+          }
+        }
+      },
