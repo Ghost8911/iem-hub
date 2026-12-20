@@ -162,3 +162,23 @@ function renderSlots() {
   addBtn.textContent = `+ ADD IEM (${state.selected.length}/3)`;
   addBtn.disabled = state.selected.length >= 3;
 }
+function renderDacReadout() {
+  const rowsWrap = $('dac-rows');
+  rowsWrap.innerHTML = '';
+  let needsAmp = false;
+
+  state.selected.forEach((id, idx) => {
+    const iem = IEMS.find((x) => x.id === id);
+    if (!iem) return;
+    const { vrms, mw } = calcPower(iem, state.targetSpl);
+    if (vrms > 1.0) needsAmp = true;
+
+    const row = document.createElement('div');
+    row.className = 'readout-row';
+    row.innerHTML = `
+      <span style="color:${SLOT_COLORS[idx]};font-weight:700;">${iem.name}</span>
+      <span>${mw < 10 ? mw.toFixed(2) : mw.toFixed(1)}</span>
+      <span>${vrms.toFixed(2)}V</span>
+    `;
+    rowsWrap.appendChild(row);
+  });
