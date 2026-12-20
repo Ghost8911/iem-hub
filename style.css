@@ -80,3 +80,17 @@ body {
   display: grid;
   grid-template-columns: 360px 1fr;
 }
+.pane {
+  padding: 20px;
+}
+
+.left-pane {
+  border-right: 1px solid var(--line);
+}
+
+.pane-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
