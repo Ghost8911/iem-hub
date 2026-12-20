@@ -336,3 +336,36 @@ body {
   font-size: 11px;
   color: var(--ink-muted);
 }
+input[type="range"] {
+  width: 100%;
+  accent-color: #ff4f00;
+  cursor: pointer;
+}
+
+.readout-box {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card-subtle);
+  padding: 10px 12px;
+}
+
+.readout-head,
+.readout-row {
+  display: grid;
+  grid-template-columns: 1fr 72px 72px;
+  gap: 8px;
+  align-items: center;
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+}
+
+.readout-head {
+  color: var(--ink-dim);
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 6px;
+}
+
+.readout-row {
+  padding: 4px 0;
+}
