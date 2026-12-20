@@ -178,3 +178,118 @@ body {
   50% {
     transform: translateX(-50%) translateY(-8px);
   }
+}
+.viewport-wrap {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  padding: 16px;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.viewport-wrap.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.frame {
+  width: 100%;
+  max-width: 1280px;
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--border);
+  background: var(--card-subtle);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand h1 {
+  font-family: 'DotGothic16', 'Space Mono', monospace;
+  font-size: 18px;
+  letter-spacing: 0.08em;
+}
+
+.rec-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff4f00;
+  box-shadow: 0 0 8px rgba(255, 79, 0, 0.7);
+}
+
+.top-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.spec-tag {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-muted);
+  letter-spacing: 0.06em;
+}
+
+.split {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  min-height: 0;
+}
+
+.pane {
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+  min-height: 0;
+  gap: 14px;
+}
+
+.left-pane {
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+}
+
+.pane-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dot-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
+}
+
+.mono {
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+}
+
+.mono-dim {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-dim);
+}
