@@ -141,3 +141,24 @@ function renderSlots() {
       state.selected[idx] = e.target.value;
       updateAll();
     });
+    row.append(dot, sel);
+
+    if (state.selected.length > 1) {
+      const rm = document.createElement('button');
+      rm.type = 'button';
+      rm.className = 'pill-btn';
+      rm.textContent = '×';
+      rm.addEventListener('click', () => {
+        state.selected.splice(idx, 1);
+        updateAll();
+      });
+      row.appendChild(rm);
+    }
+
+    wrap.appendChild(row);
+  });
+
+  const addBtn = $('add-iem-btn');
+  addBtn.textContent = `+ ADD IEM (${state.selected.length}/3)`;
+  addBtn.disabled = state.selected.length >= 3;
+}
