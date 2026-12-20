@@ -28,3 +28,11 @@ const chart = new Chart(document.getElementById('fr-chart'), {
     }
   }
 });
+
+function render() {
+  slotsEl.innerHTML = active.map((i) => `
+    <div style="border:1px solid var(--line);padding:10px;display:flex;justify-content:space-between;align-items:center;">
+      <span style="font-size:.85rem;">${iemDb[i].name}</span>
+      <span style="width:10px;height:10px;border-radius:50%;background:${iemDb[i].color};"></span>
+    </div>
+  `).join('');
