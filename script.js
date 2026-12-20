@@ -7,10 +7,15 @@ const iemDb = [
 ];
 
 const toggleBtn = document.getElementById('theme-toggle');
+const savedTheme = localStorage.getItem('iem-theme') || 'light';
+document.body.dataset.theme = savedTheme;
+toggleBtn.textContent = savedTheme === 'dark' ? 'LIGHT' : 'DARK';
+
 toggleBtn.addEventListener('click', () => {
   const next = document.body.dataset.theme === 'dark' ? 'light' : 'dark';
   document.body.dataset.theme = next;
   toggleBtn.textContent = next === 'dark' ? 'LIGHT' : 'DARK';
+  localStorage.setItem('iem-theme', next);
 });
 
 let active = [0];
