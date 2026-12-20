@@ -76,3 +76,10 @@ function replayIntro() {
   $('main-app').classList.add('is-hidden');
   $('intro-overlay').classList.remove('is-hidden');
 }
+function toggleTheme() {
+  state.theme = state.theme === 'light' ? 'dark' : 'light';
+  document.body.dataset.theme = state.theme;
+  $('theme-toggle').textContent = state.theme === 'light' ? 'DARK' : 'LIGHT';
+  drawDotBg();
+  renderChart();
+}
