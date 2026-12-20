@@ -117,3 +117,27 @@ function calcPower(iem, targetSpl) {
   const mw = (vrms * vrms * 1000) / iem.imp;
   return { vrms, mw };
 }
+function renderSlots() {
+  const wrap = $('iem-slots');
+  wrap.innerHTML = '';
+
+  state.selected.forEach((id, idx) => {
+    const row = document.createElement('div');
+    row.style.cssText = 'display:flex;align-items:center;gap:8px;';
+
+    const dot = document.createElement('span');
+    dot.style.cssText = `width:10px;height:10px;border-radius:50%;background:${SLOT_COLORS[idx]};flex-shrink:0;`;
+
+    const sel = document.createElement('select');
+    sel.style.cssText = 'flex:1;padding:6px 8px;border:1px solid var(--border);border-radius:6px;background:var(--card-subtle);color:var(--ink);font-family:"Space Mono",monospace;font-size:11px;';
+    IEMS.forEach((iem) => {
+      const opt = document.createElement('option');
+      opt.value = iem.id;
+      opt.textContent = `${iem.name} (${iem.imp}Ω)`;
+      if (iem.id === id) opt.selected = true;
+      sel.appendChild(opt);
+    });
+    sel.addEventListener('change', (e) => {
+      state.selected[idx] = e.target.value;
+      updateAll();
+    });
