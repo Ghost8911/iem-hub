@@ -27,7 +27,7 @@ const addBtn = document.getElementById('add-iem-btn');
 const chart = new Chart(document.getElementById('fr-chart'), {
   type: 'line',
   data: { labels: freqs, datasets: [] },
-  ooptions: {
+  options: {
     responsive: true,
     maintainAspectRatio: false,
     tension: 0.35,
