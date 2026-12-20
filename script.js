@@ -144,3 +144,26 @@ function syncChartTheme() {
 
 toggleBtn.addEventListener('click', syncChartTheme);
 syncChartTheme();
+const actions = document.createElement('div');
+actions.style.cssText = 'display:flex;gap:8px;margin-top:12px;';
+
+const resetBtn = document.createElement('button');
+resetBtn.textContent = 'RESET';
+resetBtn.style.cssText = 'flex:1;padding:8px;background:none;border:1px solid var(--line);color:var(--muted);cursor:pointer;font-size:.75rem;letter-spacing:.05em;';
+resetBtn.onclick = () => {
+  active = [0];
+  render();
+};
+
+const exportBtn = document.createElement('button');
+exportBtn.textContent = 'EXPORT PNG';
+exportBtn.style.cssText = 'flex:1;padding:8px;background:none;border:1px solid var(--line);color:var(--text);cursor:pointer;font-size:.75rem;letter-spacing:.05em;';
+exportBtn.onclick = () => {
+  const link = document.createElement('a');
+  link.download = 'iem-fr-comparison.png';
+  link.href = chart.toBase64Image();
+  link.click();
+};
+
+actions.append(resetBtn, exportBtn);
+addBtn.after(actions);
