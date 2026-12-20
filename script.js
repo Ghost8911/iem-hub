@@ -259,3 +259,16 @@ function renderChart() {
     }
   });
 }
+
+function renderLegend() {
+  const wrap = $('legend-chips');
+  wrap.innerHTML = '';
+  state.selected.forEach((id, idx) => {
+    const iem = IEMS.find((x) => x.id === id);
+    if (!iem) return;
+    const chip = document.createElement('span');
+    chip.style.cssText = 'display:inline-flex;align-items:center;gap:6px;padding:4px 8px;border:1px solid var(--border);border-radius:6px;font-family:"Space Mono",monospace;font-size:10px;background:var(--card-subtle);';
+    chip.innerHTML = `<span style="width:8px;height:8px;border-radius:50%;background:${SLOT_COLORS[idx]};"></span>${iem.name}`;
+    wrap.appendChild(chip);
+  });
+}
