@@ -12,3 +12,19 @@ toggleBtn.addEventListener('click', () => {
   document.body.dataset.theme = next;
   toggleBtn.textContent = next === 'dark' ? 'LIGHT' : 'DARK';
 });
+let active = [0];
+const slotsEl = document.getElementById('iem-slots');
+const addBtn = document.getElementById('add-iem-btn');
+
+const chart = new Chart(document.getElementById('fr-chart'), {
+  type: 'line',
+  data: { labels: freqs, datasets: [] },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    tension: 0.35,
+    scales: {
+      y: { min: -6, max: 10, ticks: { stepSize: 2 } }
+    }
+  }
+});
