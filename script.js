@@ -67,7 +67,10 @@ function render() {
   slotsEl.innerHTML = active.map((i, idx) => `
     <div style="border:1px solid var(--line);padding:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;">
       <select onchange="swapIem(${idx}, this.value)" style="flex:1;background:transparent;color:var(--text);border:none;font-size:.85rem;outline:none;cursor:pointer;">
-        ${iemDb.map((item, dbIdx) => `<option value="${dbIdx}" ${dbIdx === i ? 'selected' : ''} style="background:var(--surface);color:var(--text);">${item.name}</option>`).join('')}
+        ${iemDb.map((item, dbIdx) => {
+          const taken = active.includes(dbIdx) && dbIdx !== i;
+          return `<option value="${dbIdx}" ${dbIdx === i ? 'selected' : ''} ${taken ? 'disabled' : ''} style="background:var(--surface);color:var(--text);">${item.name}${taken ? ' (active)' : ''}</option>`;
+        }).join('')}
       </select>
       <div style="display:flex;align-items:center;gap:8px;">
         <span style="width:10px;height:10px;border-radius:50%;background:${iemDb[i].color};"></span>
