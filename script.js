@@ -57,3 +57,27 @@ addBtn.addEventListener('click', () => {
 });
 
 render();
+const bgCanvas = document.getElementById('dot-bg');
+const ctx = bgCanvas.getContext('2d');
+
+function drawDots() {
+  bgCanvas.width = window.innerWidth;
+  bgCanvas.height = window.innerHeight;
+  ctx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+
+  const isDark = document.body.dataset.theme === 'dark';
+  ctx.fillStyle = isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.08)';
+
+  const gap = 24;
+  for (let x = 0; x < bgCanvas.width; x += gap) {
+    for (let y = 0; y < bgCanvas.height; y += gap) {
+      ctx.beginPath();
+      ctx.arc(x, y, 1, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+}
+
+window.addEventListener('resize', drawDots);
+toggleBtn.addEventListener('click', drawDots);
+drawDots();
