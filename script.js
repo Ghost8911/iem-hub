@@ -4,8 +4,6 @@ const iemDb = [
   { name: 'Moondrop Blessing 3', color: '#ff4f00', fr: [3, 4, 2, 0, 0, 4, 7, 5, 3, -2] },
   { name: 'Truthear Hexa',       color: '#2563eb', fr: [2, 3, 2, 0, 0, 3, 6, 4, 2, -1] },
   { name: '7Hz Salnotes Zero',   color: '#16a34a', fr: [4, 4, 2, 0, -1, 3, 6, 5, 1, -3] },
-  { name: 'Simgot EM6L',         color: '#a855f7', fr: [5, 5, 2, -1, 0, 3, 6, 6, 4, 0] },
-  { name: 'Truthear Zero:RED',   color: '#e11d48', fr: [5, 5, 3, 0, 0, 3, 5, 4, 2, -2] },
 ];
 
 const toggleBtn = document.getElementById('theme-toggle');
@@ -109,6 +107,7 @@ function drawDots() {
 window.addEventListener('resize', drawDots);
 toggleBtn.addEventListener('click', drawDots);
 drawDots();
+
 function syncChartTheme() {
   const isDark = document.body.dataset.theme === 'dark';
   const grid = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)';
