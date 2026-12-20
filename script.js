@@ -182,3 +182,7 @@ function renderDacReadout() {
     `;
     rowsWrap.appendChild(row);
   });
+  const badge = $('dongle-status');
+  badge.className = `status-badge ${needsAmp ? 'warn' : 'ok'}`;
+  badge.textContent = needsAmp ? '[!] Needs >1Vrms (Desktop/Balanced)' : '[✓] Dongle OK';
+}
