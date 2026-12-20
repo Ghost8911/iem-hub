@@ -35,10 +35,17 @@ function removeIem(idx) {
   render();
 }
 
+function swapIem(slotIdx, newDbIdx) {
+  active[slotIdx] = Number(newDbIdx);
+  render();
+}
+
 function render() {
   slotsEl.innerHTML = active.map((i, idx) => `
-    <div style="border:1px solid var(--line);padding:10px;display:flex;justify-content:space-between;align-items:center;">
-      <span style="font-size:.85rem;">${iemDb[i].name}</span>
+    <div style="border:1px solid var(--line);padding:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;">
+      <select onchange="swapIem(${idx}, this.value)" style="flex:1;background:transparent;color:var(--text);border:none;font-size:.85rem;outline:none;cursor:pointer;">
+        ${iemDb.map((item, dbIdx) => `<option value="${dbIdx}" ${dbIdx === i ? 'selected' : ''} style="background:var(--surface);color:var(--text);">${item.name}</option>`).join('')}
+      </select>
       <div style="display:flex;align-items:center;gap:8px;">
         <span style="width:10px;height:10px;border-radius:50%;background:${iemDb[i].color};"></span>
         ${active.length > 1 ? `<button onclick="removeIem(${idx})" style="background:none;border:none;color:var(--muted);cursor:pointer;">×</button>` : ''}
@@ -67,7 +74,6 @@ addBtn.addEventListener('click', () => {
 
 render();
 
-render();
 const bgCanvas = document.getElementById('dot-bg');
 const ctx = bgCanvas.getContext('2d');
 
