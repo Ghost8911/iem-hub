@@ -60,3 +60,19 @@ function updateClock() {
     topDate.textContent = `${months[now.getMonth()]} ${now.getDate()}, ${now.getFullYear()}`;
   }
 }
+function enterApp() {
+  const playKey = $('tp7-play-key');
+  playKey.classList.add('is-pressed');
+  setTimeout(() => {
+    $('intro-overlay').classList.add('is-hidden');
+    $('main-app').classList.remove('is-hidden');
+    playKey.classList.remove('is-pressed');
+    drawDotBg();
+    renderChart();
+  }, 160);
+}
+
+function replayIntro() {
+  $('main-app').classList.add('is-hidden');
+  $('intro-overlay').classList.remove('is-hidden');
+}
