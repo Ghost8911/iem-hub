@@ -4,6 +4,8 @@ const iemDb = [
   { name: 'Moondrop Blessing 3', color: '#ff4f00', fr: [3, 4, 2, 0, 0, 4, 7, 5, 3, -2] },
   { name: 'Truthear Hexa',       color: '#2563eb', fr: [2, 3, 2, 0, 0, 3, 6, 4, 2, -1] },
   { name: '7Hz Salnotes Zero',   color: '#16a34a', fr: [4, 4, 2, 0, -1, 3, 6, 5, 1, -3] },
+  { name: 'Simgot EM6L',         color: '#a855f7', fr: [5, 5, 2, -1, 0, 3, 6, 6, 4, 0] },
+  { name: 'Truthear Zero:RED',   color: '#e11d48', fr: [5, 5, 3, 0, 0, 3, 5, 4, 2, -2] },
 ];
 
 const toggleBtn = document.getElementById('theme-toggle');
@@ -25,12 +27,28 @@ const addBtn = document.getElementById('add-iem-btn');
 const chart = new Chart(document.getElementById('fr-chart'), {
   type: 'line',
   data: { labels: freqs, datasets: [] },
-  options: {
+  ooptions: {
     responsive: true,
     maintainAspectRatio: false,
     tension: 0.35,
+    interaction: { mode: 'index', intersect: false },
+    plugins: {
+      tooltip: {
+        callbacks: {
+          title: (items) => `${items[0].label} Hz`,
+          label: (item) => `${item.dataset.label}: ${item.raw > 0 ? '+' : ''}${item.raw} dB`
+        }
+      }
+    },
     scales: {
-      y: { min: -6, max: 10, ticks: { stepSize: 2 } }
+      x: {
+        ticks: { callback: (_, i) => `${freqs[i]} Hz` }
+      },
+      y: {
+        min: -6,
+        max: 10,
+        ticks: { stepSize: 2, callback: (v) => `${v > 0 ? '+' : ''}${v} dB` }
+      }
     }
   }
 });
