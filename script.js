@@ -244,3 +244,18 @@ function renderChart() {
             font: { family: 'Space Mono', size: 10 },
             callback: (val) => (val >= 1000 ? `${val / 1000}k` : val)
           }
+          },
+        y: {
+          min: -6,
+          max: 10,
+          grid: { color: (ctx) => (ctx.tick?.value === 0 ? gridMajor : gridMinor) },
+          ticks: {
+            color: inkMuted,
+            font: { family: 'Space Mono', size: 10 },
+            callback: (val) => `${val > 0 ? '+' : ''}${val} dB`
+          }
+        }
+      }
+    }
+  });
+}
