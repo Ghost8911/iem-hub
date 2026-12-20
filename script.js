@@ -12,6 +12,7 @@ toggleBtn.addEventListener('click', () => {
   document.body.dataset.theme = next;
   toggleBtn.textContent = next === 'dark' ? 'LIGHT' : 'DARK';
 });
+
 let active = [0];
 const slotsEl = document.getElementById('iem-slots');
 const addBtn = document.getElementById('add-iem-btn');
@@ -36,6 +37,7 @@ function render() {
       <span style="width:10px;height:10px;border-radius:50%;background:${iemDb[i].color};"></span>
     </div>
   `).join('');
+
   chart.data.datasets = active.map((i) => ({
     label: iemDb[i].name,
     data: iemDb[i].fr,
@@ -47,13 +49,11 @@ function render() {
   addBtn.textContent = `+ ADD IEM (${active.length}/3)`;
 }
 
-chart.data.datasets = active.map((i) => ({
-    label: iemDb[i].name,
-    data: iemDb[i].fr,
-    borderColor: iemDb[i].color,
-    borderWidth: 2,
-    pointRadius: 2
-  }));
-  chart.update();
-  addBtn.textContent = `+ ADD IEM (${active.length}/3)`;
-}
+addBtn.addEventListener('click', () => {
+  if (active.length < 3) {
+    active.push(active.length);
+    render();
+  }
+});
+
+render();
