@@ -167,3 +167,28 @@ exportBtn.onclick = () => {
 
 actions.append(resetBtn, exportBtn);
 slotsEl.after(actions);
+// TP-7 Intro Screen Logic
+const tp7Overlay = document.getElementById('tp7-overlay');
+const tp7Date = document.getElementById('tp7-date');
+const tp7Time = document.getElementById('tp7-time');
+const tp7Wheel = document.getElementById('tp7-wheel');
+const tp7Play = document.getElementById('tp7-play');
+
+function updateTp7Clock() {
+  const now = new Date();
+  const days = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+  const months = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+  tp7Date.textContent = `${days[now.getDay()]} ${String(now.getDate()).padStart(2, '0')} ${months[now.getMonth()]}`;
+  tp7Time.textContent = now.toTimeString().slice(0, 8);
+}
+
+updateTp7Clock();
+const clockTimer = setInterval(updateTp7Clock, 1000);
+
+tp7Play.addEventListener('click', () => {
+  tp7Wheel.classList.add('fast');
+  setTimeout(() => {
+    tp7Overlay.classList.add('hidden');
+    clearInterval(clockTimer);
+  }, 550);
+});
