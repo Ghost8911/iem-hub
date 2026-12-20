@@ -297,3 +297,18 @@ document.addEventListener('DOMContentLoaded', () => {
     state.selected.push(next.id);
     updateAll();
   });
+
+  $('target-spl').addEventListener('input', (e) => {
+    state.targetSpl = Number(e.target.value);
+    $('target-spl-val').textContent = `${state.targetSpl} dB SPL`;
+    renderDacReadout();
+  });
+
+  $('norm-toggle').addEventListener('click', (e) => {
+    state.norm1k = !state.norm1k;
+    e.currentTarget.classList.toggle('active', state.norm1k);
+    renderChart();
+  });
+
+  window.addEventListener('resize', drawDotBg);
+});
