@@ -116,3 +116,4 @@ function calcPower(iem, targetSpl) {
   const vrms = Math.pow(10, (targetSpl - sensV) / 20);
   const mw = (vrms * vrms * 1000) / iem.imp;
   return { vrms, mw };
+}
