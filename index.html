@@ -186,6 +186,69 @@
     </div>
   </div>
 
+  <div id="main-app" class="viewport-wrap is-hidden">
+    <div class="frame">
+      <header class="topbar">
+        <div class="brand">
+          <span class="rec-dot" aria-hidden="true"></span>
+          <h1>IEM HUB</h1>
+        </div>
+        <div class="top-right">
+          <span id="topbar-date" class="spec-tag">DEC 19, 2026</span>
+          <span class="spec-tag">REV 01 // AUDIO SPEC</span>
+          <button id="replay-intro-btn" class="pill-btn" type="button" title="Replay TP-7 Intro">TP-7</button>
+          <button id="theme-toggle" class="pill-btn" type="button">DARK</button>
+        </div>
+      </header>
+
+      <main class="split">
+        <section class="pane left-pane" aria-label="DAC Pairing Calculator">
+          <div class="pane-head">
+            <span class="dot-label">01 // DAC PAIRING</span>
+            <button id="add-iem-btn" class="pill-btn" type="button">+ ADD IEM (2/3)</button>
+          </div>
+
+          <div id="iem-slots" class="slots"></div>
+
+          <div class="field">
+            <div class="field-row">
+              <label for="target-spl">TARGET</label>
+              <span id="target-spl-val" class="mono">110 dB SPL</span>
+            </div>
+            <input type="range" id="target-spl" min="85" max="125" step="1" value="110" />
+          </div>
+
+          <div class="readout-box" aria-live="polite">
+            <div class="readout-head">
+              <span>IEM</span>
+              <span>mW</span>
+              <span>Vrms</span>
+            </div>
+            <div id="dac-rows"></div>
+          </div>
+
+          <div id="dongle-status" class="status-badge ok">[✓] Dongle OK</div>
+        </section>
+
+        <section class="pane right-pane" aria-label="Frequency Response Comparison">
+          <div class="pane-head">
+            <span class="dot-label">02 // FREQUENCY RESPONSE</span>
+            <span class="mono-dim">20Hz — 20kHz</span>
+          </div>
+
+          <div class="chart-wrap">
+            <canvas id="fr-chart"></canvas>
+          </div>
+
+          <div class="chart-footer">
+            <div id="legend-chips" class="chips"></div>
+            <button id="norm-toggle" class="pill-btn active" type="button">1kHz Norm</button>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
   <script src="script.js"></script>
 </body>
 </html>
