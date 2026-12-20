@@ -101,3 +101,18 @@ function drawDots() {
 window.addEventListener('resize', drawDots);
 toggleBtn.addEventListener('click', drawDots);
 drawDots();
+function syncChartTheme() {
+  const isDark = document.body.dataset.theme === 'dark';
+  const grid = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)';
+  const tick = isDark ? '#a0a0a0' : '#555555';
+
+  chart.options.scales.x.grid.color = grid;
+  chart.options.scales.y.grid.color = grid;
+  chart.options.scales.x.ticks.color = tick;
+  chart.options.scales.y.ticks.color = tick;
+  chart.options.plugins.legend.labels.color = tick;
+  chart.update();
+}
+
+toggleBtn.addEventListener('click', syncChartTheme);
+syncChartTheme();
