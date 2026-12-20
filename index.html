@@ -4,17 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>IEM HUB // REV 01</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>  
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body data-theme="light">
   <canvas id="dot-bg"></canvas>
 
   <div class="frame">
     <header class="topbar">
-        <div class="brand">
+      <div class="brand">
         <span class="rec-dot"></span>
         <h1>IEM HUB</h1>
       </div>
@@ -22,25 +22,27 @@
         <button id="theme-toggle" class="pill-btn" type="button">DARK</button>
       </div>
     </header>
-<main class="split">
+
+    <main class="split">
       <section class="pane left-pane">
         <div class="pane-head">
           <span class="dot-label">01 // DAC PAIRING</span>
           <button id="add-iem-btn" class="pill-btn" type="button">+ ADD IEM (1/3)</button>
-        </div>    
+        </div>
         <div id="iem-slots" class="slots"></div>
       </section>
 
       <section class="pane right-pane">
         <div class="pane-head">
           <span class="dot-label">02 // FREQ RESPONSE</span>
-          </div>
+        </div>
         <div class="chart-wrap">
           <canvas id="fr-chart"></canvas>
         </div>
       </section>
     </main>
   </div>
-  <script src="app.js"></script>
+
+  <script src="script.js"></script>
 </body>
 </html>
