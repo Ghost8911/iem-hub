@@ -20,3 +20,24 @@ const IEMS = [
     sens: 119,
     fr: [2.5, 3.2, 3.5, 2.1, 0.4, -0.2, 0.0, 1.5, 4.0, 4.5, 3.8, 1.0]
   },
+  {
+    id: 'letshuoer-s12',
+    name: 'Letshuoer S12 Pro',
+    imp: 16,
+    sens: 102, // dB/mW
+    sensUnit: 'mW',
+    fr: [4.0, 4.8, 4.2, 2.5, 0.8, 0.1, 0.0, 2.8, 6.0, 5.2, 4.4, 2.1]
+  }
+];
+
+const FREQS = [20, 40, 80, 150, 300, 600, 1000, 2000, 4000, 8000, 12000, 20000];
+const SLOT_COLORS = ['#d71921', '#ff4f00', '#00a3c4'];
+
+let state = {
+  selected: ['moondrop-chu-2', 'truthear-hex'],
+  targetSpl: 110,
+  norm1k: true,
+  theme: 'light'
+};
+
+const $ = (id) => document.getElementById(id);
