@@ -166,4 +166,4 @@ exportBtn.onclick = () => {
 };
 
 actions.append(resetBtn, exportBtn);
-addBtn.after(actions);
+slotsEl.after(actions);
