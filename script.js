@@ -233,3 +233,14 @@ function renderChart() {
           }
         }
       },
+      scales: {
+        x: {
+          type: 'logarithmic',
+          min: 20,
+          max: 20000,
+          grid: { color: (ctx) => ([100, 1000, 10000].includes(ctx.tick?.value) ? gridMajor : gridMinor) },
+          ticks: {
+            color: inkMuted,
+            font: { family: 'Space Mono', size: 10 },
+            callback: (val) => (val >= 1000 ? `${val / 1000}k` : val)
+          }
