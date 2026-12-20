@@ -62,6 +62,9 @@ function render() {
   }));
   chart.update();
   addBtn.textContent = `+ ADD IEM (${active.length}/3)`;
+  addBtn.disabled = active.length >= 3;
+  addBtn.style.opacity = active.length >= 3 ? '0.45' : '1';
+  addBtn.style.cursor = active.length >= 3 ? 'not-allowed' : 'pointer';
 }
 
 addBtn.addEventListener('click', () => {
