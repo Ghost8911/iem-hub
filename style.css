@@ -94,3 +94,15 @@ body {
   align-items: center;
   margin-bottom: 16px;
 }
+.dot-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.slots {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
