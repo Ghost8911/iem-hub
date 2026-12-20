@@ -65,3 +65,18 @@ body {
   font-size: 1.25rem;
   letter-spacing: 0.08em;
 }
+.pill-btn {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.72rem;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+}
