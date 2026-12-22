@@ -1,6 +1,6 @@
 # IEM Hub // REV 01
 
-![IEM Hub Screenshot](assets/screenshot.png)
+![IEM Hub Screenshot](/home/santa/projects/assets/screenshot.png)
 
 Hey, this is my interactive web dashboard for pairing IEMs with DACs and comparing frequency response curves, wrapped in a Teenage Engineering TP-7 inspired UI :)
 
