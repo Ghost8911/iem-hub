@@ -20,6 +20,8 @@ I built this so I could quickly check how much power (mW / Vrms) different IEMs 
 
 1. Clone the repo to your machine:
    ```bash
-   git clone [https://github.com/Ghost8911/iem-hub.git](https://github.com/Ghost8911/iem-hub.git)
+   git clone https://github.com/Ghost8911/iem-hub.git
+
+   
 ## AI Usage
 I used Gemini to help design the SVG TP-7 recorder layout, troubleshoot CSS/JS styling and animations, and wire up the DAC power math and Chart.js frequency response graph.   
